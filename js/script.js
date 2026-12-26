@@ -18,11 +18,10 @@ document.querySelectorAll('.nav-link').forEach(link => {
 // Typing Animation
 const typingText = document.querySelector('.typing-text');
 const texts = [
+    'Senior Software Engineer',
+    'React and Next.js Developer',
     'Full Stack Developer',
-    'React Specialist',
-    'MERN Stack Expert',
-    'UI/UX Enthusiast',
-    'Problem Solver'
+    'AI Chatbot and Agent Builder'
 ];
 
 let textIndex = 0;
@@ -88,16 +87,16 @@ window.addEventListener('scroll', () => {
 
 // Animated Counter
 function animateCounter(element, target, duration = 2000) {
-    let start = 0;
-    const increment = target / (duration / 16);
+    const suffix = element.dataset.suffix || '';
+    const startTime = performance.now();
     
     function updateCounter() {
-        start += increment;
-        if (start < target) {
-            element.textContent = Math.floor(start);
+        const progress = Math.min((performance.now() - startTime) / duration, 1);
+        if (progress < 1) {
+            element.textContent = Math.floor(target * progress);
             requestAnimationFrame(updateCounter);
         } else {
-            element.textContent = target;
+            element.textContent = target + suffix;
         }
     }
     
@@ -124,15 +123,6 @@ const observer = new IntersectionObserver((entries) => {
                 });
             }
             
-            // Animate skill bars
-            if (entry.target.classList.contains('progress')) {
-                const width = entry.target.style.width;
-                entry.target.style.width = '0%';
-                setTimeout(() => {
-                    entry.target.style.width = width;
-                }, 200);
-            }
-            
             observer.unobserve(entry.target);
         }
     });
@@ -144,13 +134,8 @@ document.addEventListener('DOMContentLoaded', () => {
     animateElements.forEach(el => observer.observe(el));
     
     // Add animation classes to elements
-    document.querySelectorAll('.section-header, .about-text, .about-stats, .timeline-item, .skill-category, .project-card, .contact-item').forEach(el => {
+    document.querySelectorAll('.section-header, .about-text, .about-stats, .timeline-item, .education-card, .skill-category, .project-card, .contact-item').forEach(el => {
         el.classList.add('animate-on-scroll');
-        observer.observe(el);
-    });
-    
-    // Observe progress bars
-    document.querySelectorAll('.progress').forEach(el => {
         observer.observe(el);
     });
 });

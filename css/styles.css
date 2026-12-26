@@ -334,52 +334,25 @@ body {
     font-size: 1.3rem;
 }
 
-.education-item {
-    margin-bottom: 1.5rem;
-}
-
-.education-item h4 {
-    color: #319795;
-    margin-bottom: 0.5rem;
-}
-
-.education-item p {
-    color: #4a5568;
-    margin-bottom: 0.5rem;
-}
-
-.subjects {
-    font-size: 0.9rem;
-    color: #718096;
-    font-style: italic;
-}
-
 .language-item {
     display: flex;
+    gap: 1rem;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 1rem;
 }
 
-.progress-bar {
-    width: 100px;
-    height: 6px;
-    background: #e2e8f0;
-    border-radius: 3px;
-    overflow: hidden;
-}
-
-.progress {
-    height: 100%;
-    background: #319795;
-    border-radius: 3px;
-    transition: width 0.3s ease;
+.language-level {
+    color: #718096;
+    font-size: 0.9rem;
+    text-align: right;
 }
 
 /* Experience Section */
 .experience {
     padding: 100px 0;
     background: white;
+    overflow-x: hidden; /* contains the timeline slide-in on small screens */
 }
 
 .timeline {
@@ -462,11 +435,13 @@ body {
     font-weight: 500;
 }
 
-.timeline-content ul {
+.timeline-content ul,
+.education-card ul {
     list-style: none;
 }
 
-.timeline-content li {
+.timeline-content li,
+.education-card li {
     position: relative;
     padding-left: 1.5rem;
     margin-bottom: 0.5rem;
@@ -474,7 +449,8 @@ body {
     line-height: 1.6;
 }
 
-.timeline-content li::before {
+.timeline-content li::before,
+.education-card li::before {
     content: '▶';
     position: absolute;
     left: 0;
@@ -482,10 +458,46 @@ body {
     font-size: 0.8rem;
 }
 
+/* Education Section */
+.education {
+    padding: 100px 0;
+    background: #f7fafc;
+}
+
+.education-list {
+    display: grid;
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.education-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+}
+
+.education-card h3 {
+    color: #1a365d;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.education-card h4 {
+    color: #1a365d;
+    margin: 1.5rem 0 0.75rem;
+}
+
+.education-school {
+    color: #718096;
+}
+
 /* Skills Section */
 .skills {
     padding: 100px 0;
-    background: #f7fafc;
+    background: white;
 }
 
 .skills-content {
@@ -574,7 +586,7 @@ body {
 /* Projects Section */
 .projects {
     padding: 100px 0;
-    background: white;
+    background: #f7fafc;
 }
 
 .projects-grid {
@@ -598,50 +610,13 @@ body {
 }
 
 .project-image {
-    height: 200px;
+    height: 120px;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    position: relative;
-    overflow: hidden;
-}
-
-.project-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.7);
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.project-card:hover .project-overlay {
-    opacity: 1;
-}
-
-.project-links {
-    display: flex;
-    gap: 1rem;
-}
-
-.project-link {
-    width: 50px;
-    height: 50px;
-    background: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #1a365d;
-    text-decoration: none;
-    transition: transform 0.3s ease;
-}
-
-.project-link:hover {
-    transform: scale(1.1);
+    color: white;
+    font-size: 2.5rem;
 }
 
 .project-content {
@@ -651,6 +626,12 @@ body {
 .project-content h3 {
     color: #1a365d;
     font-size: 1.3rem;
+    margin-bottom: 0.25rem;
+}
+
+.project-context {
+    color: #718096;
+    font-size: 0.9rem;
     margin-bottom: 1rem;
 }
 
@@ -676,31 +657,10 @@ body {
     font-weight: 500;
 }
 
-.project-stats {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.project-stats span {
-    font-size: 0.9rem;
-    color: #718096;
-    position: relative;
-    padding-left: 1rem;
-}
-
-.project-stats span::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    color: #319795;
-    font-weight: bold;
-}
-
 /* Contact Section */
 .contact {
     padding: 100px 0;
-    background: #f7fafc;
+    background: white;
 }
 
 .contact-content {
@@ -810,7 +770,12 @@ body {
 }
 
 /* Responsive Design */
+/* Mobile styles */
 @media (max-width: 768px) {
+    .hero-title {
+        margin-top: 5rem;
+    }
+    
     .nav-menu {
         position: fixed;
         left: -100%;
